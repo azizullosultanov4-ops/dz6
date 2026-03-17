@@ -4,10 +4,11 @@ from django.db import models
 
 class User(AbstractUser):
     phone = models.CharField(max_length=20, blank=True, null=True)
-    avatar = models.ImageField(upload_to='users/', blank=True, null=True)
-    phone_number = models.CharField(max_length=20)
-    created_at = models.DateTimeField(
-        auto_now_add=True)
+    email = models.EmailField(unique = True)
+    is_manager = models.BooleanField(default = False)
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['username']
     
     def __str__(self):
         return self.username

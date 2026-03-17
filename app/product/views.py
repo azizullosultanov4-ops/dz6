@@ -14,7 +14,13 @@ from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
 from app.paginatios import Pagination
 from app.filters import ProductFilter
+from rest_framework.generics import CreateAPIView
+from rest_framework.permissions import IsAuthenticated
 
+class ProductCreateAPIView(CreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    permission_classes = [IsAuthenticated]
 
 class ProductAPI(mixins.ListModelMixin, 
                 mixins.CreateModelMixin, 
